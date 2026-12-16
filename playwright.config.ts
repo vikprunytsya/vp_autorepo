@@ -7,6 +7,7 @@ import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 import path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '.env') });
+if (!process.env.BASE_URL) throw new Error('Missing env variable: BASE_URL');
 
 /**
  * See https://playwright.dev/docs/test-configuration.
