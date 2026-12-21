@@ -18,7 +18,7 @@ export interface UserData {
 }
 
 export function createUser(): UserData {
-  const unique = Date.now();
+  const unique = Date.now().toString(36);
   const birth = faker.date.birthdate({ min: 18, max: 70, mode: 'age' });
   return {
     name: `QA ${faker.person.firstName()} ${unique}`,
