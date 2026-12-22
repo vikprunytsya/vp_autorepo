@@ -8,3 +8,5 @@ EST_USER_EMAIL
 TEST_USER_PASSWORD
 TEST_USER_NAME
 In CI it has to be set in GitHub Secrets і Variables.
+Added new rules
+
