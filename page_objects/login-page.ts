@@ -18,4 +18,8 @@ export class LoginPage {
     await this.passwordInput.fill(password);
     await this.loginButton.click();
   }
+
+  async logout() {
+    await this.page.getByRole('link', { name: 'Logout' }).click();
+  } 
 }
