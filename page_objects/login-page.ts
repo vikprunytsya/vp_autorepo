@@ -21,5 +21,5 @@ export class LoginPage {
 
   async logout() {
     await this.page.getByRole('link', { name: 'Logout' }).click();
-  } 
+  }
 }
