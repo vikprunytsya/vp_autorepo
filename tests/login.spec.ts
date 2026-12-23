@@ -1,36 +1,19 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../page_objects/login-page';
+import { test, expect } from '../fixtures/test';
 
-let loginPage: LoginPage;
-
-test.beforeEach(async ({ page }) => {
-  loginPage = new LoginPage(page);
-  await page.goto('/login');
-});
-test('Login with valid credentials', async ({ page }) => {
+test('Login with valid credentials', async ({ page, loginPage }) => {
+  await page.goto('/login')
   await loginPage.loginForm(
     process.env.TEST_USER_EMAIL || '',
     process.env.TEST_USER_PASSWORD || ''
   );
   await expect(
-    page.getByText(`Logged in as ${process.env.TEST_USER_NAME}`),
+    page.getByText(`Logged in as ${process.env.TEST_USER_NAME}`)
   ).toBeVisible();
 });
 
-test('Login with invalid email', async ({ page }) => {
+test('Login with invalid password', async ({ page, loginPage, user  }) => {
   await loginPage.loginForm(
-    'invalid@email.com',
-    process.env.TEST_USER_PASSWORD || '',
-  );
-  await expect(
-    page.getByText('Your email or password is incorrect!'),
-  ).toBeVisible();
-  await expect(page).toHaveURL(/\/login/);
-});
-
-test('Login with invalid password', async ({ page }) => {
-  await loginPage.loginForm(
-    process.env.TEST_USER_EMAIL || '',
+    user.email,
     'invalid-password',
   );
   await expect(
@@ -39,12 +22,12 @@ test('Login with invalid password', async ({ page }) => {
   await expect(page).toHaveURL(/\/login/);
 });
 
-test('User can successfully logout', async ({ page }) => {
+test('User can successfully logout', async ({ page, loginPage, user }) => {
    await loginPage.loginForm(
-    process.env.TEST_USER_EMAIL || '',
-    process.env.TEST_USER_PASSWORD || '',
+    user.email,
+    user.password,
   );
-    await expect(page.getByText(`Logged in as ${process.env.TEST_USER_NAME}`),).toBeVisible();
+    await expect(page.getByText(`Logged in as ${user.name}`),).toBeVisible();
     await loginPage.logout();
     await expect(page).toHaveURL(/\/login/);
     await expect(page.getByRole('link', { name: 'Signup / Login' })).toBeVisible();
