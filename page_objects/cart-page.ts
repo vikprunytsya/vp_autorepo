@@ -12,4 +12,8 @@ export class CartPage {
   rowByName(name: string): Locator {
     return this.cartRows.filter({ hasText: name });
   }
+
+  async removeProduct(name: string) {
+    await this.rowByName(name).locator('.cart_quantity_delete').click();
+  }
 }
