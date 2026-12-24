@@ -18,6 +18,10 @@ test('Add two products to cart and verify them', async ({ page }) => {
   await expect(cartPage.rowByName(second.name)).toContainText(second.price);
 });
 
+test('Verify Product quantity in Cart', async ({ page }) => {
+    
+})
+
 test('Remove product from cart', async ({ page }) => {
   const productsPage = new ProductsPage(page);
   const cartPage = new CartPage(page);
